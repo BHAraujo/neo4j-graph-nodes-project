@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
-import { NEO4J_CONFIG } from "../config/config.ts";
+import { NEO4J_CONFIG } from "../../config/config.ts";
 import { neo4jCreateConnection } from "./neo4j.ts";
 import { Driver } from 'neo4j-driver';
 import type { FruitInterface, NewOrderInterface, OrderInterface, OrdersByRangeDateInterface, OrderUpdateInterface } from "../schema/neo4j-schema.ts";
 
 
-type StatusProgress = 'Wait' | 'Doing' | 'Done';
-type GeneroCliente = 'Masculino' | 'Feminino';
-type StatusPagamento = 'Paid' | 'Pending';
+// type StatusProgress = 'Wait' | 'Doing' | 'Done';
+// type GeneroCliente = 'Masculino' | 'Feminino';
+// type StatusPagamento = 'Paid' | 'Pending';
 
 
 // interface Fruit {
@@ -130,8 +130,8 @@ export class Neo4jCypher {
 
         return newOrdersList
             
-    } finally {
-        this.neo4jDriver.close()
+    }catch(error){
+        throw new Error
     }
 
     }
@@ -186,9 +186,8 @@ export class Neo4jCypher {
 
         return updateStatusProgressList
 
-    } finally {
-            this.neo4jDriver.close()
-
+     }catch(error){
+        throw new Error
     }
    }
 
@@ -214,8 +213,8 @@ export class Neo4jCypher {
 
         return fruitsList
 
-    }finally{
-        this.neo4jDriver.close()
+     }catch(error){
+        throw new Error
     }
 
   }
@@ -271,10 +270,9 @@ export class Neo4jCypher {
 
     return ordersList
 
-     }
-     finally {
-        this.neo4jDriver.close()
-     }
+    } catch(error){
+        throw new Error
+    }
     
   }
 
@@ -335,9 +333,8 @@ export class Neo4jCypher {
         return ordersList
 
 
-    }finally{
-
-        this.neo4jDriver.close()
+     }catch(error){
+        throw new Error
     }
 
   }

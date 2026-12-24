@@ -1,5 +1,5 @@
 import neo4j, { Driver } from 'neo4j-driver';
-import {NEO4J_CONFIG} from '../config/config.ts'
+import {NEO4J_CONFIG} from '../../config/config.ts'
 
 
 interface Neo4jInterface {

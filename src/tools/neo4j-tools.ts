@@ -1,14 +1,14 @@
 import * as z from "zod"
 import { tool, ToolMessage } from "langchain"
 import { FruitSchema, NewOrderSchema, OrdersByRangeDateSchema, OrderSchema, OrderUpdateSchema, type FruitInterface, type NewOrderInterface, type OrdersByRangeDateInterface, type OrderUpdateInterface } from "../schema/neo4j-schema.ts";
-import { neo4jCreateConnection } from "../service/neo4j.ts";
-import { Neo4jCypher } from "../service/neo4j-cypher.ts";
+import { neo4jCreateConnection } from "../service/neo4j/neo4j.ts";
+import { Neo4jCypher } from "../service/neo4j/neo4j-cypher.ts";
 import { NEO4J_CONFIG } from "../config/config.ts";
 
 const neo4jDriver =  await neo4jCreateConnection(NEO4J_CONFIG)
 const neo4jCypher = new Neo4jCypher(neo4jDriver)
 
-const createNewOrderTool = tool(
+export const createNewOrderTool = tool(
   async (newOrder: NewOrderInterface, config) => {
     try {
       const records = await neo4jCypher.createNewOrder(newOrder);
@@ -42,7 +42,7 @@ const createNewOrderTool = tool(
 );
 
 
-const updateOrderTool = tool(
+export const updateOrderTool = tool(
   async (updateOrder: OrderUpdateInterface, config) => {
     try {
       const records = await neo4jCypher.updateOrderStatusProgress(updateOrder);
@@ -72,7 +72,7 @@ const updateOrderTool = tool(
   }
 );
 
-const getAllFruitsTool = tool(
+export const getAllFruitsTool = tool(
   async () => {
     try {
       const records = await neo4jCypher.getAllFruits();
@@ -103,7 +103,7 @@ const getAllFruitsTool = tool(
 
 
 
-const getAllOrdersByCurrentDayAsPaid = tool(
+export const getAllOrdersByCurrentDayAsPaid = tool(
   async () => {
     try {
       const records = await neo4jCypher.getAllOrdersByCurrentDayAsPaid();
@@ -134,7 +134,7 @@ const getAllOrdersByCurrentDayAsPaid = tool(
 );
 
 
-const getAllOrdersByRangeDate = tool(
+export const getAllOrdersByRangeDate = tool(
   async (dates: OrdersByRangeDateInterface) => {
     try {
       const records = await neo4jCypher.getAllOrdersByRangeDate(dates);
@@ -172,15 +172,15 @@ const getAllOrdersByRangeDate = tool(
 
 
 
-// const result = await createNewOrderTool.invoke({
-//   clientName: 'Galzera',
-//   clientGender: 'Feminino',
-//   fruitName: 'Limao',
-//   amount: 5,
-//   paymentMethod: 'PIX',
-//   paymentStatus: 'Paid',
-//   orderProgressStatus: 'Wait',
-// });
+const result = await createNewOrderTool.invoke({
+  clientName: 'Galzera',
+  clientGender: 'Feminino',
+  fruitName: 'Limao',
+  amount: 5,
+  paymentMethod: 'PIX',
+  paymentStatus: 'Paid',
+  orderProgressStatus: 'Wait',
+});
 
 
 // const result = await updateOrderTool.invoke({orderId: "75843321-d6ee-442d-a460-ec0b01f8b4d2" , orderProgressStatus: "Doing"});
