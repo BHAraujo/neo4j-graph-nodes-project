@@ -5,64 +5,6 @@ import { Driver } from 'neo4j-driver';
 import type { FruitInterface, NewOrderInterface, OrderInterface, OrdersByRangeDateInterface, OrderUpdateInterface } from "../schema/neo4j-schema.ts";
 
 
-// type StatusProgress = 'Wait' | 'Doing' | 'Done';
-// type GeneroCliente = 'Masculino' | 'Feminino';
-// type StatusPagamento = 'Paid' | 'Pending';
-
-
-// interface Fruit {
-//     id: string;
-//     fruit_name: string;
-//     active: boolean; 
-//     price: number;
-// }
-
-// interface Order {
-//   orderId: string;
-//   nomeClient: string;
-//   generoClient: string;
-//   nomeFruta: string;
-//   valorUnitario: number;
-//   quantidade: number;
-//   valorTotal: number;
-//   formaPagamento: string;
-//   statusPagamento: StatusPagamento;
-//   dataHoraPagamento: string | null;  
-//   orderProgressId: string;
-//   orderProgressStatus: string;
-
-// }
-
-
-// interface NewOrder {
-//     orderId?: string;
-//     clientName: string;
-//     clientGender: GeneroCliente;
-//     fruitName: string;
-//     amount: number;
-//     paymentMethod: string;
-//     paymentStatus: StatusPagamento;
-//     orderProgressStatus: StatusProgress;
-//     orderProgressId?: string;
-//     createdDate?: string;
-//     total?: number;
-//     price?: number
-  
-// }
-
-
-// interface OrderUpdate {
-//     orderId: string;
-//     order_progress_status: StatusProgress
-// }
-
-// interface OrdersByRangeDate {
-//     initialDate: string;
-//     endDate: string
-// }
-
-
-
 export class Neo4jCypher {
   private readonly neo4jDriver
   
@@ -86,6 +28,7 @@ export class Neo4jCypher {
                 amount:         order_data.amount,
                 payment_method: order_data.paymentMethod,
                 payment_status: order_data.paymentStatus,
+                sizeOrder:           order_data.sizeOrder,
                 created_date:   datetime(order_data.createdDate)
             })
             CREATE (c)-[:FEZ]->(ord_create)-[:CONTEM]->(f)
@@ -101,6 +44,7 @@ export class Neo4jCypher {
        toString(ord_create.created_date) AS createdDate,
        ord_create.payment_method         AS paymentMethod,
        op.id                             AS orderProgressId,
+       ord_create.sizeOrder              AS sizeOrder,
        op.status                         AS orderProgressStatus
     `,
         {
@@ -124,6 +68,7 @@ export class Neo4jCypher {
                 paymentStatus: order.get('paymentStatus'),
                 total: order.get('total'),
                 price: order.get('price'),
+                sizeOrder: order.get('sizeOrder'),
 
             })
         })
@@ -316,15 +261,15 @@ export class Neo4jCypher {
      records.map((fruta) => {
         ordersList.push({
             orderId: fruta.get('orderId'),
-            nomeClient: fruta.get('clientName'),
-            generoClient: fruta.get('clientGender'),
-            nomeFruta: fruta.get('fruitName'),
+            clientName: fruta.get('clientName'),
+            clientGender: fruta.get('clientGender'),
+            fruitName: fruta.get('fruitName'),
             valorUnitario: Number(fruta.get('price')),
-            quantidade: fruta.get('amount'),
+            amount: fruta.get('amount'),
             valorTotal: fruta.get('total'),
-            formaPagamento: fruta.get('paymentMethod'),
-            statusPagamento: fruta.get('paymentStatus'),
-            dataHoraPagamento: fruta.get('createdDate'),
+            paymentMethod: fruta.get('paymentMethod'),
+            paymentStatus: fruta.get('paymentStatus'),
+            createdDate: fruta.get('createdDate'),
             orderProgressId: fruta.get('orderProgressId'),
             orderProgressStatus: fruta.get('orderProgressStatus'),
         })

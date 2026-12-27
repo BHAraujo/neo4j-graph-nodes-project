@@ -4,6 +4,7 @@ import { z } from 'zod';
 export const StatusProgressSchema = z.enum(['Wait', 'Doing', 'Done']);
 export const GeneroClienteSchema = z.enum(['Masculino', 'Feminino']);
 export const StatusPagamentoSchema = z.enum(['Paid', 'Pending']);
+export const SizeOrder = z.enum(['P', 'M']);
 const DateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use o formato AAAA-MM-DD');
 
 // ===== Fruit =====
@@ -29,24 +30,31 @@ export const NewOrderSchema = z.object({
   paymentMethod: z.string().trim().min(1),
   paymentStatus: StatusPagamentoSchema.optional(),
   orderProgressStatus: StatusProgressSchema.optional(),
+  sizeOrder: SizeOrder.optional(),
   orderProgressId: z.string().uuid().optional(),
   createdDate: z.string().optional()})
 
-export type NewOrderInterface = z.infer<typeof NewOrderSchema>
+export type NewOrderInterface = z.infer<typeof NewOrderSchema>git 
+
+export const StatusProgressEnum  = {
+  WAIT: 'Wait',
+  DOING:  'Doing',
+  DONE:  'Done'
+} as const
 
 
 // ===== Order (retorno das consultas) =====
 export const OrderSchema = z.object({
   orderId: z.string().optional(),
-  nomeClient: z.string().optional(),
-  generoClient: GeneroClienteSchema.optional(),
-  nomeFruta: z.string().optional(),
+  clientName: z.string().optional(),
+  clientGender: GeneroClienteSchema.optional(),
+  fruitName: z.string().optional(),
   valorUnitario: z.number().nonnegative().optional(),
-  quantidade: z.number().int().positive().optional(),
+  amount: z.number().int().positive().optional(),
   valorTotal: z.number().nonnegative().optional(),
-  formaPagamento: z.string().optional(),
-  statusPagamento: StatusPagamentoSchema.optional(),
-  dataHoraPagamento: z.string().optional().nullable(),
+  paymentMethod: z.string().optional(),
+  paymentStatus: StatusPagamentoSchema.optional(),
+  createdDate: z.string().optional().nullable(),
   orderProgressId: z.string().optional(),
   orderProgressStatus: StatusProgressSchema.optional(),
 });

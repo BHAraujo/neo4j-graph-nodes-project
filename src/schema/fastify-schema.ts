@@ -13,6 +13,7 @@ export const newOrderBodyJsonApiSchema = {
     paymentMethod:       { type: 'string', minLength: 1, pattern: '\\S' },
     paymentStatus:       { type: 'string', enum: ['Paid', 'Pending'] },
     orderProgressStatus: { type: 'string', enum: ['Wait', 'Doing', 'Done'] },
+    sizeOrder:           { type: 'string', enum: ['P', 'M'] },
     orderProgressId:     { type: 'string', format: 'uuid' },
     createdDate:         { type: 'string' },
   },
