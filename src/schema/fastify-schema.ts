@@ -22,10 +22,10 @@ export const newOrderBodyJsonApiSchema = {
 
 export const orderUpdateBodyJsonSchema = {
   type: 'object',
-  required: ['orderId', 'orderProgressStatus'],
+  required: ['orderProgressId', 'orderProgressStatus'],
   additionalProperties: false,
   properties: {
-    orderId:             { type: 'string', minLength: 1 },
+    orderProgressId:             { type: 'string', minLength: 1 },
     orderProgressStatus: { type: 'string', enum: ['Wait', 'Doing', 'Done'] },
   },
 } as const;

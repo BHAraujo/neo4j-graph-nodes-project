@@ -24,6 +24,7 @@ export const createNewOrderTool = tool(
 
     } catch (error) {
       return `Error creating order: ${error instanceof Error ? error.message : String(error)}`;
+      // return error.message
     }
   },
   {

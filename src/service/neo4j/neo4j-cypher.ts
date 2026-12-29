@@ -99,13 +99,14 @@ export class Neo4jCypher {
         c.client_gender          AS clientGender,
         f.fruit_name             AS fruitName,
         f.price                  AS price,
-        o.amount                 AS amount,
+        o.amount                 AS amount, 
         f.price * o.amount       AS total,
         o.payment_method         AS paymentMethod,
         o.payment_status         AS paymentStatus,
+        o.sizeOrder              AS sizeOrder,
         toString(o.created_date) AS createdDate`,
          {
-         orderProgressId: orderUpdate.orderId,
+         orderProgressId: orderUpdate.orderProgressId,
         orderProgressStatus: orderUpdate.orderProgressStatus,
     },     
         { database: 'neo4j' }
@@ -124,7 +125,8 @@ export class Neo4jCypher {
                 clientGender: order.get('clientGender'),
                 paymentStatus: order.get('paymentStatus'),
                 orderProgressId: order.get('orderProgressId'),
-                total: order.get('total')
+                total: order.get('total'),
+                sizeOrder: order.get('sizeOrder'),
 
             })
         })
@@ -184,6 +186,7 @@ export class Neo4jCypher {
        f.fruit_name AS fruitName,
        f.price AS price,
        o.amount AS amount,
+       o.sizeOrder As sizeOrder,
        f.price * o.amount AS total,
        o.payment_method AS paymentMethod,
        o.payment_status AS paymentStatus,
@@ -196,20 +199,21 @@ export class Neo4jCypher {
       { database: NEO4J_CONFIG.database }
     );
 
-     records.map((fruta) => {
+     records.map((order) => {
         ordersList.push({
-            orderId: fruta.get('orderId'),
-            nomeClient: fruta.get('clientName'),
-            generoClient: fruta.get('clientGender'),
-            nomeFruta: fruta.get('fruitName'),
-            valorUnitario: Number(fruta.get('price')),
-            quantidade: fruta.get('amount'),
-            valorTotal: fruta.get('total'),
-            formaPagamento: fruta.get('paymentMethod'),
-            statusPagamento: fruta.get('paymentStatus'),
-            dataHoraPagamento: fruta.get('createdDate'),
-            orderProgressId: fruta.get('orderProgressId'),
-            orderProgressStatus: fruta.get('orderProgressStatus'),
+            orderId: order.get('orderId'),
+            nomeClient: order.get('clientName'),
+            generoClient: order.get('clientGender'),
+            nomeFruta: order.get('fruitName'),
+            valorUnitario: Number(order.get('price')),
+            quantidade: order.get('amount'),
+            valorTotal: order.get('total'),
+            formaPagamento: order.get('paymentMethod'),
+            statusPagamento: order.get('paymentStatus'),
+            dataHoraPagamento: order.get('createdDate'),
+            orderProgressId: order.get('orderProgressId'),
+            orderProgressStatus: order.get('orderProgressStatus'),
+            sizeOrder: order.get('sizeOrder'),
         })
     }) 
 
@@ -243,6 +247,7 @@ export class Neo4jCypher {
        f.fruit_name             AS fruitName,
        f.price                  AS price,
        o.amount                 AS amount,
+       o.sizeOrder              AS sizeOrder,
        f.price * o.amount       AS total,
        o.payment_method         AS paymentMethod,
        o.payment_status         AS paymentStatus,
@@ -271,6 +276,7 @@ export class Neo4jCypher {
             paymentStatus: fruta.get('paymentStatus'),
             createdDate: fruta.get('createdDate'),
             orderProgressId: fruta.get('orderProgressId'),
+            sizeOrder: fruta.get('sizeOrder'),
             orderProgressStatus: fruta.get('orderProgressStatus'),
         })
     })

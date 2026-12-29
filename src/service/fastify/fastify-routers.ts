@@ -72,7 +72,7 @@ fastify.put<{ Body: OrderUpdateInterface }>(
   { schema: { body: orderUpdateBodyJsonSchema } },
   async (request, reply) => {
     try {
-        const callTool = await updateOrderTool.invoke({orderId: request.body.orderId, orderProgressStatus: request.body.orderProgressStatus});
+        const callTool = await updateOrderTool.invoke({orderProgressId: request.body.orderProgressId, orderProgressStatus: request.body.orderProgressStatus});
         reply.send(callTool)    
     
     } catch (error) {

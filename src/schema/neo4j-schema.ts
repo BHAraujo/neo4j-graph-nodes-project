@@ -34,7 +34,7 @@ export const NewOrderSchema = z.object({
   orderProgressId: z.string().uuid().optional(),
   createdDate: z.string().optional()})
 
-export type NewOrderInterface = z.infer<typeof NewOrderSchema>git 
+export type NewOrderInterface = z.infer<typeof NewOrderSchema>
 
 export const StatusProgressEnum  = {
   WAIT: 'Wait',
@@ -62,7 +62,7 @@ export const OrderSchema = z.object({
 export type OrderInterface = z.infer<typeof OrderSchema>
 
 export const OrderUpdateSchema = z.object({
-  orderId: z.string(),
+  orderProgressId: z.string(),
   orderProgressStatus: StatusProgressSchema,
 });
 
